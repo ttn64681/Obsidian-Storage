@@ -1,0 +1,13 @@
+3
+1. Rendering Equation  -  The fundamental formula combining direct lighting, indirect lighting, and reflections into a single model for calculating light transport.  The Rendering Equation is the core mathematical model that revolutionized how light interaction is understood and simulated in graphics.
+2. Path Tracing  - The technique used to approximate the infinite reflections inherent in the Rendering Equation by tracking a limited number of ray bounces and accumulating the surface's color upon each bounce. Path Tracing provides a practical method to implement the Rendering Equation's principles, making it solvable in computer graphics.
+3. Sampling  - Various methods (e.g., stratified, hierarchical) for casting a minimal yet effective number of rays to gather light information, avoiding redundant calculations. Sampling techniques are crucial for making Path Tracing computationally feasible, directly enabling the practical application of the Rendering Equation.
+4
+- What stood out was how the paper tackles the seemingly impossible problem of infinite ray bounces in the rendering equation. The solution of Path Tracing, where rays diminish in color intensity with each bounce, cleverly limits the infinite nature by making distant bounces less significant. This design choice provides a pragmatic yet accurate way to approximate global illumination
+5
+- I learned about the different types of sampling techniques used in conjunction with path tracing to efficiently determine where to cast rays. Specifically, hierarchical sampling, which continuously splits areas with high variance, was a novel concept to me, as it intelligently avoids wasting computational resources on less "interesting" parts of a scene.
+8
+- Question: Why can't we perfectly run the rendering equation?  
+- Answer: We cannot perfectly run the rendering equation because it theoretically requires calculating an infinite number of ray bounces and reflections. This would demand an infinite amount of computational power and time, making an exact solution impossible in practice.
+9
+- The Rendering Equation establishes the foundational theoretical framework for realistic light transport that the other papers aim to address, either directly or indirectly. Distributed Ray Tracing represents an earlier technique for approximating parts of this equation to achieve specific visual effects. Meanwhile, Ray Tracing Complex Scenes and Efficiency Issues for Ray Tracing focus on the critical performance optimizations, such as using bounding volume hierarchies, necessary to make any computationally intensive ray tracing method feasible for complex scenes.

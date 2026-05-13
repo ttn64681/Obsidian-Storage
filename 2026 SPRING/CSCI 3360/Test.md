@@ -1,3 +1,4 @@
+# Test 1
 - [ ] March 2nd - Online, Webcam
 - Monday Exam:
 	- No lecture
@@ -29,3 +30,7 @@
 
 
 ## Study Guide 1:
+
+# Test 2
+- [ ] Apr 29 Final Exam
+

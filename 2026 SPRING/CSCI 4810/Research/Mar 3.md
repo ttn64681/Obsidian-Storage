@@ -1,3 +1,5 @@
+
+# Paper 1
 Jason Dinh, Asher Oortman
 
 - The Aliasing Problem in Computer-Generated Shaded Image
@@ -43,10 +45,12 @@ supersampling
 
 mipmapping
 
+- Discussion Questions:
+	- What do you think happens if you over filter an image?
 
 
 
-
+# Paper 2
 **3D Transformations of Images in Scanline Order**
 by canonicalizing light/viewer positions
 
@@ -79,9 +83,27 @@ Key idea: 2 pass technique
 2 pass pipeline
 1. define mapping
 
+each pass is a 1d resampling problem:
+- Each pass is a 1D resampling problem (interpolate or filter along a line).
 
-each pass is a 1d resampling problem
+- Forward warping can leave gaps; integrate over source intervals to avoid holes.
 
+- Intermediate is an approximation — choose decomposition to reduce distortion.
+
+- Clipping is required when the mapping passes through infinity.
+
+Typical 1D interpolation (conceptually):
+`I = (1-y) * I0 + t*I1`
+![[Mar 3.png]]
+- t is the fractional position between neighboring samples.
+
+
+How is this relevant today?
+- GPUs typically do inverse mapping (compute (u,v) per pixel), but separable passes still
+matter.
+- Many post-processing operations use two 1D passes (separable filters) for speed.
+- Image warps still rely on intermediate buffers + careful sampling to avoid holes/aliasing.
+Conceptually: an early, hardware-driven answer to “how do we sample a warp efficiently?”
 
 
 
@@ -91,3 +113,14 @@ each pass is a 1d resampling problem
 
 - 1st phase of scanline: get edges
 - 2nd phase of scanline: go back and forth on x-axis
+
+- Discussion Questions:
+1. When does the 2-pass decomposition fail (non-invertible / foldover cases)?
+
+2. How would you choose filtering kernels in each pass to minimize aliasing?
+
+3. Compare forward warping (this paper) vs inverse mapping (modern texturing).
+
+4. What would you store in the intermediate buffer to avoid expensive inverses?
+
+5. Where do you still see scanline-order constraints in today’s pipelines?

@@ -1,0 +1,16 @@
+Voxel - A unit of volumetric data, representing a small cube in 3D space w/  properties like density and material composition. The paper's contribution is to efficiently render these collections of voxels into a meaningful 2D image, allowing for visualization of 3D structures.
+
+Ray Casting - A technique where rays are cast through the volume to sample voxel data and determine the final pixel color. Ray casting is the core novel algorithm discussed for efficiently integrating information along a line of sight to compose the final 2D image from 3D data.
+
+Lighting - The process of applying light interaction models (translucency, luminosity, scattering, specular, diffuse) to voxels to enhance visual realism and depth perception. The paper details how lighting models are integrated into the rendering process to make the rendered volumetric data appear realistic and interpretable.
+
+What stood out was the intricate detail of how voxels are composed, specifically that "each voxel is some percentage of all of its composite materials," acting as a "weighted combination of blood, tissue, muscles." This design choice highlights the focus on achieving accurate representations of complex, heterogeneous 3D data, allowing for more nuanced and realistic visualizations of internal structures.
+
+I learned about the technique of "matting volume," which allows users to look at specific slices or sections of a 3D volume. This method is important for analysis of internal structures, providing a way to selectively reveal parts of the data without rendering the entire volume, which is particularly useful in applications like medical imaging!
+
+The presentation clearly covered the core problem of displaying 3D volumetric data on a 2D screen, effectively introducing the concept of voxels and the ray-casting method. The only thing was that I couldn't quite follow along fast enough with the explanations of lighting, transformations, and projection steps within the rendering pipeline, and perhaps I would've benefited if the pacing was slower.
+
+Q: When might accuracy of multiple scattering be desirable? 
+A: Accuracy of multiple scattering would be highly desirable in rendering highly translucent or gaseous phenomena like clouds, smoke, or fog. In such scenarios, light doesn't just pass through or reflect once but interacts multiple times within the medium, significantly influencing the overall visual appearance and realism.
+
+All papers this week shared the theme of achieving visual realism in computer graphics through computationally efficient approximations. Volume Rendering creates 2D images from 3D volumetric data without explicitly modeling every internal surface, much like bump mapping generates the appearance of surface detail without altering geometry. Image Quilting, similarly, synthesizes realistic textures by stitching patches rather than expensive pixel-by-pixel methods, highlighting a common pursuit across all three papers for high-quality visual results achieved through optimized or indirect rendering techniques.

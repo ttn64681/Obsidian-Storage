@@ -38,3 +38,26 @@
 
 **Question:** Index object follows many of the conventions used by Python's built-in **set** data structure
 **Answer:** *True*
+
+
+
+
+
+
+
+
+## **Question 1** (10 points)
+
+ 
+
+Select **ALL** those are **TRUE**
+
+Question 1 options:
+
+|     |                                                                    |
+| --- | ------------------------------------------------------------------ |
+|     | Partitional clustering forms non-overlapping clusters              |
+|     | In K-means clustering, we minimize the within cluster variance     |
+|     | K-means is an exclusive clustering                                 |
+|     | Fuzzy clustering assigns strict clustering labels                  |
+|     | Initial centroids can be assigned randomly or using specific logic |

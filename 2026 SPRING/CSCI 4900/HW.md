@@ -16,6 +16,7 @@
 	- could try and train 10 combinations over epoch, and find best result
 
 # HW2
+**Notes from class:**
 - requires to build on top of HW1 , using convolutional layer this time to get ≥ 75% testing accuracy.
 - In first CONV layer, have to use 5x5 kernel size, stride size 1, no padding, num filters 32
 	- so 32 feature maps
@@ -51,3 +52,7 @@
 - should measure during testing not training
 
 - inference time should be measured based on single input
+
+
+My Homework 1 file `classify.py`:
+- hw 1 resulted in 57.86% accuracy
